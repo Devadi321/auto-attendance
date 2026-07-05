@@ -1,5 +1,4 @@
-
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ClassesProvider } from './contexts/ClassesContext';
 import { AttendanceProvider } from './contexts/AttendanceContext';
@@ -17,7 +16,7 @@ function App() {
       <ClassesProvider>
         <AttendanceProvider>
           <Toaster position="top-right" />
-          <BrowserRouter>
+          <HashRouter>
             <Routes>
               {/* Public routes */}
               <Route path="/login" element={<Login />} />
@@ -31,7 +30,7 @@ function App() {
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
               </Route>
             </Routes>
-          </BrowserRouter>
+          </HashRouter>
         </AttendanceProvider>
       </ClassesProvider>
     </AuthProvider>
